@@ -1,26 +1,178 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --color-primary: #0A3D62;
+  --color-primary-mid: #1A5F8A;
+  --color-primary-light: #2182B8;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-accent: #00B4D8;
+  --color-accent-light: #90E0EF;
+  --color-accent-dark: #0096C7;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --color-warm: #F4A261;
+  --color-warm-dark: #E76F2E;
+
+  --color-whatsapp: #25D366;
+  --color-whatsapp-dark: #128C4A;
+
+  --color-surface: #F8FAFD;
+  --color-surface-alt: #EEF4FA;
+
+  --color-border-brand: #D0DDE8;
+  --color-border-brand-light: #E8F0F7;
+
+  --color-text-brand: #0D1B2A;
+  --color-text-secondary: #4A6278;
+  --color-text-muted: #8A9BAD;
+
+  --color-cat-slit: #2563EB;
+  --color-cat-diag: #16A34A;
+  --color-cat-refr: #7C3AED;
+  --color-cat-vis: #D97706;
+  --color-cat-lens: #0891B2;
+  --color-cat-surg: #DC2626;
+
+  --font-display: var(--font-playfair), serif;
+  --font-body: var(--font-inter), sans-serif;
+
+  --shadow-card: 0 2px 16px rgba(10, 61, 98, 0.08);
+  --shadow-card-hover: 0 8px 32px rgba(10, 61, 98, 0.15);
+
+  --animate-pulse-ring: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-float: float 3s ease-in-out infinite;
+  --animate-count-up: count-up 0.5s ease-out forwards;
+
+  @keyframes pulse-ring {
+    0%, 100% { transform: scale(1); opacity: 0.7; }
+    50% { transform: scale(1.15); opacity: 0; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes count-up {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 }
 
+:root {
+  --primary: #0A3D62;
+  --primary-mid: #1A5F8A;
+  --primary-light: #2182B8;
+  --accent: #00B4D8;
+  --accent-light: #90E0EF;
+  --accent-dark: #0096C7;
+  --warm: #F4A261;
+  --warm-dark: #E76F2E;
+  --whatsapp: #25D366;
+  --whatsapp-dark: #128C4A;
+  --bg: #F8FAFD;
+  --bg-alt: #EEF4FA;
+  --card: #FFFFFF;
+  --border: #D0DDE8;
+  --border-light: #E8F0F7;
+  --text: #0D1B2A;
+  --text-secondary: #4A6278;
+  --text-muted: #8A9BAD;
+  --text-inverse: #FFFFFF;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+}
+
+/* Typography Utility Classes */
+.display-xl {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.display-lg {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.display-md {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.heading-lg {
+  font-family: var(--font-body);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.heading-md {
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.body-lg {
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+.body-md {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.label {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.price {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Reusable styles */
+.btn-transition {
+  transition: all 0.2s ease;
+}
+
+/* Accessibility focus indicator */
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Keyboard skip to content */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--accent);
+  color: white;
+  padding: 8px;
+  z-index: 100;
+  transition: top 0.2s;
+}
+
+.skip-link:focus {
+  top: 0;
 }
